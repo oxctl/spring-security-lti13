@@ -16,7 +16,7 @@ This [library](https://search.maven.org/artifact/uk.ac.ox.ctl/spring-security-lt
     <dependency>
         <groupId>uk.ac.ox.ctl</groupId>
         <artifactId>spring-security-lti13</artifactId>
-        <version>0.3.4</version>
+        <version>0.4.0</version>
     </dependency>
 ```
 
@@ -47,7 +47,7 @@ then add the `SNAPSHOT` version of the library to your `pom.xml`:
     <dependency>
         <groupId>uk.ac.ox.ctl</groupId>
         <artifactId>spring-security-lti13</artifactId>
-        <version>0.2.1-SNAPSHOT</version>
+        <version>0.4.1-SNAPSHOT</version>
     </dependency>
 ```
 
@@ -66,8 +66,7 @@ then if that completes successfully a release bundle can be pushed to the stagin
 ```bash
     mvn -Prelease,sonatype release:perform
 ```
-    
-We don't automatically close the staged artifacts so after checking that the files are ok you should login to the [repository](https://oss.sonatype.org/) and release it. The version in the README.md should also be updated so that people using the project get the latest version and the demo project should be updated to use the latest version.
+The version in the README.md should also be updated so that people using the project get the latest version and the demo project should be updated to use the latest version.
 
 ## References
 
