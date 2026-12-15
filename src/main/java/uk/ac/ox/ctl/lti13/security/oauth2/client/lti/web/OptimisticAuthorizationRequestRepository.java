@@ -20,10 +20,20 @@ public class OptimisticAuthorizationRequestRepository implements AuthorizationRe
 
     private final AuthorizationRequestRepository<OAuth2AuthorizationRequest> sessionBased;
     private final AuthorizationRequestRepository<OAuth2AuthorizationRequest> stateBased;
+    private boolean partitioned;
 
     public OptimisticAuthorizationRequestRepository(AuthorizationRequestRepository<OAuth2AuthorizationRequest> sessionBased, AuthorizationRequestRepository<OAuth2AuthorizationRequest> stateBased) {
         this.sessionBased = sessionBased;
         this.stateBased = stateBased;
+    }
+
+    /**
+     * Configure whether the working-session cookie has the Partitioned attribute.
+     * The default is false.
+     * @param partitioned whether to partition the cookie
+     */
+    public void setPartitioned(boolean partitioned) {
+        this.partitioned = partitioned;
     }
 
     public boolean hasWorkingSession(HttpServletRequest request) {
@@ -51,6 +61,9 @@ public class OptimisticAuthorizationRequestRepository implements AuthorizationRe
         cookie.setSecure(true);
         cookie.setPath("/");
         cookie.setAttribute("SameSite", "None");
+        if (partitioned) {
+            cookie.setAttribute("Partitioned", "");
+        }
         // Set the cookie for 1 year.
         // TODO This should be configurable.
         cookie.setMaxAge(60 * 60 * 24 * 365);

@@ -45,6 +45,7 @@ public class Lti13Configurer extends AbstractHttpConfigurer<Lti13Configurer, Htt
     protected ApplicationEventPublisher applicationEventPublisher;
     protected GrantedAuthoritiesMapper grantedAuthoritiesMapper;
     protected boolean limitIpAddresses;
+    protected boolean partitionWorkingSessionCookie;
     protected SecurityContextRepository securityContextRepository;
 
 
@@ -93,6 +94,17 @@ public class Lti13Configurer extends AbstractHttpConfigurer<Lti13Configurer, Htt
         return this;
     }
 
+    /**
+     * Configure whether the working-session cookie has the Partitioned attribute.
+     * The default is false.
+     * @param partitioned whether to partition the cookie
+     * @return this configurer
+     */
+    public Lti13Configurer partitionWorkingSessionCookie(boolean partitioned) {
+        this.partitionWorkingSessionCookie = partitioned;
+        return this;
+    }
+
     @SuppressWarnings("unchecked")
     @Override
     public void init(HttpSecurity http) {
@@ -127,7 +139,9 @@ public class Lti13Configurer extends AbstractHttpConfigurer<Lti13Configurer, Htt
         HttpSessionOAuth2AuthorizationRequestRepository sessionRepository = new HttpSessionOAuth2AuthorizationRequestRepository();
         StateAuthorizationRequestRepository stateRepository = new StateAuthorizationRequestRepository(Duration.ofMinutes(1));
         stateRepository.setLimitIpAddress(limitIpAddresses);
-        return new OptimisticAuthorizationRequestRepository( sessionRepository, stateRepository );
+        OptimisticAuthorizationRequestRepository repository = new OptimisticAuthorizationRequestRepository(sessionRepository, stateRepository);
+        repository.setPartitioned(partitionWorkingSessionCookie);
+        return repository;
     }
 
     protected OidcLaunchFlowAuthenticationProvider configureAuthenticationProvider(HttpSecurity http) {

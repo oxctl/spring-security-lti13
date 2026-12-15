@@ -22,6 +22,20 @@ This [library](https://search.maven.org/artifact/uk.ac.ox.ctl/spring-security-lt
 
 There is a [demo project](https://github.com/oxctl/spring-security-lti13-demo) built using this library that may be helpful in getting started with the project.
 
+### Working-session cookie partitioning
+
+The `WORKING_COOKIES` cookie is not partitioned by default. To enable the
+`Partitioned` attribute, configure the LTI security configurer:
+
+```java
+Lti13Configurer lti13Configurer = new Lti13Configurer()
+        .partitionWorkingSessionCookie(true);
+http.apply(lti13Configurer);
+```
+
+Applications constructing `OptimisticAuthorizationRequestRepository` directly can
+instead call `setPartitioned(true)`. This does not configure the HTTP session cookie.
+
 ### Development Builds
 
 If you want to use the latest (unstable) unreleased version of the library in your project builds are published to GitHub packages. To use this version in your project you need to add the GitHub packages repository to your `pom.xml`:
